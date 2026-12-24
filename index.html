@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B4332" />
+  <title>Beras Zakat — Buku Kas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LAYAR MASUK PIN -->
+  <section id="pin-screen" class="pin-screen" aria-label="Masuk ke buku kas">
+    <div class="pin-card">
+      <div class="pin-brand">
+        <div class="pin-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V9" />
+            <path d="M12 13c-3 0-5.5-2-6-5 3 0 5.5 2 6 5z" />
+            <path d="M12 13c3 0 5.5-2 6-5-3 0-5.5 2-6 5z" />
+            <path d="M12 9c-2.5 0-4.2-1.8-4.5-4.5C10.2 4.8 12 6.5 12 9z" />
+            <path d="M12 9c2.5 0 4.2-1.8 4.5-4.5C13.8 4.8 12 6.5 12 9z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="pin-title">Buku Kas Beras Zakat</h1>
+          <p class="pin-sub">Masukkan PIN untuk membuka pencatatan dan rekap.</p>
+        </div>
+      </div>
+
+      <div id="pin-config-warning" class="alert alert-amber" hidden>
+        URL API belum dipasang di <code>js/api.js</code>. Ganti bagian
+        <code>TEMPEL_URL_WEB_APP_EXEC_DI_SINI</code> dengan URL Web App <code>/exec</code> milikmu.
+      </div>
+
+      <div id="pin-error" class="alert alert-danger" hidden></div>
+
+      <form id="pin-form" autocomplete="off">
+        <div class="field">
+          <label class="field-label" for="pin-input">PIN Akses</label>
+          <input
+            id="pin-input"
+            class="input pin-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="Masukkan PIN"
+            required
+          />
+        </div>
+
+        <label class="pin-remember-row">
+          <input id="pin-remember" type="checkbox" checked />
+          <span>Ingat PIN di perangkat ini</span>
+        </label>
+
+        <button id="pin-submit" type="submit" class="btn btn-primary btn-lg btn-block">
+          Buka Buku Kas
+        </button>
+      </form>
+
+      <p class="pin-foot">Data tersimpan langsung di Google Sheets pribadimu.</p>
+    </div>
+  </section>
+
+  <!-- KERANGKA UTAMA APLIKASI -->
+  <div id="app-shell" class="app-shell" hidden>
+
+    <!-- HEADER MOBILE -->
+    <header class="topbar no-print">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V9" />
+            <path d="M12 13c-3 0-5.5-2-6-5 3 0 5.5 2 6 5z" />
+            <path d="M12 13c3 0 5.5-2 6-5-3 0-5.5 2-6 5z" />
+            <path d="M12 9c-2.5 0-4.2-1.8-4.5-4.5C10.2 4.8 12 6.5 12 9z" />
+            <path d="M12 9c2.5 0 4.2-1.8 4.5-4.5C13.8 4.8 12 6.5 12 9z" />
+          </svg>
+        </div>
+        <div>
+          <div id="topbar-business-name" class="topbar-title">Beras Zakat</div>
+          <div id="topbar-sync-info" class="topbar-sync">Tersinkron</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-sync-top" class="icon-btn" title="Muat ulang data" aria-label="Muat ulang data">
+          <span data-icon="refresh"></span>
+        </button>
+        <button type="button" id="btn-lock-top" class="icon-btn" title="Kunci aplikasi" aria-label="Kunci aplikasi">
+          <span data-icon="lock"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR TABLET & LAPTOP -->
+    <aside class="sidebar no-print" aria-label="Navigasi utama">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V9" />
+            <path d="M12 13c-3 0-5.5-2-6-5 3 0 5.5 2 6 5z" />
+            <path d="M12 13c3 0 5.5-2 6-5-3 0-5.5 2-6 5z" />
+            <path d="M12 9c-2.5 0-4.2-1.8-4.5-4.5C10.2 4.8 12 6.5 12 9z" />
+            <path d="M12 9c2.5 0 4.2-1.8 4.5-4.5C13.8 4.8 12 6.5 12 9z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div id="sidebar-business-name" class="brand-name">Beras Zakat</div>
+          <div class="brand-meta">Buku Kas Digital</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon" data-icon="home"></span>
+          <span>Rekap &amp; Balance</span>
+        </button>
+        <button type="button" class="nav-item" data-page="kasir">
+          <span class="nav-icon" data-icon="cashier"></span>
+          <span>Kasir</span>
+        </button>
+        <button type="button" class="nav-item" data-page="tanggungan">
+          <span class="nav-icon" data-icon="clock"></span>
+          <span>Tanggungan</span>
+          <span id="sidebar-badge-tanggungan" class="nav-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-page="sedekah">
+          <span class="nav-icon" data-icon="heart"></span>
+          <span>Sedekah</span>
+        </button>
+        <button type="button" class="nav-item" data-page="stok">
+          <span class="nav-icon" data-icon="box"></span>
+          <span>Stok &amp; Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div id="sidebar-sync-info" class="sync-label">Tersinkron</div>
+        <div class="sidebar-actions">
+          <button type="button" id="btn-sync-side" class="btn btn-secondary btn-sm">
+            <span data-icon="refresh"></span>
+            <span>Sinkron</span>
+          </button>
+          <button type="button" id="btn-lock-side" class="btn btn-ghost btn-sm">
+            <span data-icon="lock"></span>
+            <span>Kunci</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN HALAMAN -->
+    <main class="main-area">
+      <div id="page-root" class="page-content"></div>
+    </main>
+
+    <!-- NAVIGASI BAWAH MOBILE -->
+    <nav class="bottom-nav no-print" aria-label="Navigasi bawah">
+      <button type="button" class="bnav-item active" data-page="dashboard">
+        <span data-icon="home"></span>
+        <span>Rekap</span>
+      </button>
+      <button type="button" class="bnav-item" data-page="kasir">
+        <span data-icon="cashier"></span>
+        <span>Kasir</span>
+      </button>
+      <button type="button" class="bnav-item" data-page="tanggungan">
+        <span data-icon="clock"></span>
+        <span>Tanggungan</span>
+        <span id="bnav-badge-tanggungan" class="bnav-badge" hidden>0</span>
+      </button>
+      <button type="button" class="bnav-item" data-page="sedekah">
+        <span data-icon="heart"></span>
+        <span>Sedekah</span>
+      </button>
+      <button type="button" class="bnav-item" data-page="stok">
+        <span data-icon="box"></span>
+        <span>Stok</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL & TOAST -->
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
