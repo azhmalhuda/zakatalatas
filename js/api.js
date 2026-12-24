@@ -10,7 +10,7 @@
   function isConfigured() {
     return (
       APPS_SCRIPT_URL &&
-      APPS_SCRIPT_URL.startsWith('[https://script.google.com/](https://script.google.com/)') &&
+      APPS_SCRIPT_URL.startsWith('https://script.google.com/') &&
       APPS_SCRIPT_URL.includes('/exec')
     );
   }
