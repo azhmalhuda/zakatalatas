@@ -1,7 +1,7 @@
 /* Jembatan API ke Google Apps Script (menggunakan text/plain untuk menghindari error CORS) */
 (function () {
   // === TEMPEL URL WEB APP APPS SCRIPT (/exec) MILIKMU DI SINI ===
-  const APPS_SCRIPT_URL = 'TEMPEL_URL_WEB_APP_EXEC_DI_SINI';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzWQjl2BFC2l0mLAL8vQGDAB9lYFMw-urmaLBukKYefIoQHSsK2IJNWhbQ40n7dMSK4Wg/exec';
 
   const PIN_LOCAL_KEY = 'bz_pin_saved_v1';
   const PIN_SESSION_KEY = 'bz_pin_session_v1';
